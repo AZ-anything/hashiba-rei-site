@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-27T23:24:22.814644+00:00",
+  "updated_at": "2026-11-28T22:07:20.319883+00:00",
   "total": 6,
   "works": [
     {
@@ -43,9 +43,9 @@
         "陵辱",
         "レイプ"
       ],
-      "price": 1320,
+      "price": 1122,
       "list_price": 1320,
-      "on_sale": false,
+      "on_sale": true,
       "review_count": 7
     },
     {
