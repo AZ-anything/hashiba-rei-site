@@ -3,7 +3,13 @@ name: 発売チェック・自動更新
 on:
   schedule:
     - cron: "10 15 * * *"   # 毎日 0:10 JST（= UTC 15:10）
+    - cron: "0 22 * * *"    # 毎日 7:00 JST（= UTC 22:00）。0:10 の回が昼過ぎまで遅れるため（2026-12-14追加）
   workflow_dispatch:
+
+# 2回の実行が重なって push がぶつからないよう、1本ずつ順に走らせる
+concurrency:
+  group: check
+  cancel-in-progress: false
 
 jobs:
   check:

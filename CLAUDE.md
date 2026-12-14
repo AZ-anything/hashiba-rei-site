@@ -44,7 +44,7 @@ OneDrive / Box / Dropbox 等の同期フォルダ配下に clone してはいけ
 | `validate_works.py` | データ検査（崩れ・重複・件数減少）。両ワークフローがコミット前に実行 |
 | `fetch_youtube.py` | YouTube動画取得（マージ方式・既存データ保持。2026-05-25改修済み） |
 | `netlify.toml` | Netlifyリダイレクト＋セキュリティヘッダー設定 |
-| `.github/workflows/check.yml` | 定時実行（毎日 0:10 JST） |
+| `.github/workflows/check.yml` | 定時実行（毎日 0:10 JST と 7:00 JST） |
 | `.github/workflows/add-work.yml` | 作品追加（workflow_dispatch, input: url） |
 
 ## 作業フロー共通ルール
@@ -154,11 +154,16 @@ GitHub Actions から通るかは不明。ローカル（日本IP）では確実
 
 | ワークフロー | トリガー | 内容 |
 |---|---|---|
-| 発売チェック・自動更新 | cron `10 15 * * *`（0:10 JST）+ 手動 | YouTube取得 → 発売/価格/レビュー更新 → コミット |
+| 発売チェック・自動更新 | cron `10 15 * * *`（0:10 JST）と `0 22 * * *`（7:00 JST）+ 手動 | YouTube取得 → 発売/価格/レビュー更新 → コミット |
 | 作品追加 | workflow_dispatch（input: url） | add_work.py 実行 → コミット |
 
 **⚠️ 定時実行の実際の開始時刻は 01:06〜02:24 JST。** GitHubは定時実行を低優先で捌くため
 1〜2時間遅れるのが常態。0:10ちょうどに走らないのは異常ではない。
+
+**2026-12 には遅れが半日に広がった**（12/9〜12/13 の実際の開始は 10:16〜16:38 JST）。
+0時発売の作品が昼過ぎまで予告のまま残り、Azが気づいた（12/14）。そこで **7:00 JST の回を足した**。
+2回目は1回目と同じ処理で、変わった所が無ければ何もコミットしない。`concurrency` で重ならない。
+急ぐときは `gh workflow run check.yml -R AZ-anything/hashiba-rei-site` で手で走らせる。
 
 登録済み Secrets: `DMM_API_ID` / `DMM_AFFILIATE_ID`（2026-06-15）/ `YOUTUBE_API_KEY`（2026-04-04）
 
