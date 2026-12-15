@@ -11,7 +11,7 @@
   const M = {
     title_main:['ReiVox | 羽柴礼','ReiVox | Hashiba Rei','ReiVox | 羽柴礼','ReiVox | 羽柴礼','ReiVox | 하시바 레이'],
     title_bl:['ReiVox BL | 羽柴令','ReiVox BL | Hashiba Rei','ReiVox BL | 羽柴令','ReiVox BL | 羽柴令','ReiVox BL | 하시바 레이'],
-    age_text:['当サイトは18歳以上を対象とした<br>表現を含みます。','This site contains adult content<br>for ages 18 and over.','本站包含仅面向<br>18岁以上人士的内容。','本站包含僅限<br>18歲以上人士觀看的內容。','이 사이트에는 성인(18세 이상) 대상<br>콘텐츠가 포함되어 있습니다.'],
+    age_text:['当サイトは18歳以上を対象とした<br>表現を含みます。','This site contains adult content<br>for ages 18 and over.','本站包含仅面向<br>18岁以上人士的内容。','本站包含僅限<br>18歲以上人士觀看的內容。','이 사이트에는 성인용 콘텐츠가<br>포함되어 있습니다.'],
     age_q:['あなたは18歳以上ですか？','Are you 18 or older?','您是否已年满18岁？','您是否已年滿18歲？','18세 이상이신가요?'],
     age_yes:['はい（18歳以上）','Yes (18+)','是（18+）','是（18+）','예 (18+)'],
     age_no:['いいえ','No','否','否','아니요'],
