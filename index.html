@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-page="main">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -271,23 +271,50 @@
       .pickup-grid{grid-template-columns:1fr;}
       .p-link{font-size:.73rem;padding:.44rem .75rem;}
     }
+    /* ─── 言語の切り替え ─── */
+    .lang-select{font-family:inherit;font-size:.75rem;line-height:1.4;color:var(--text-sub);background:var(--white);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:.35rem .5rem;cursor:pointer;flex-shrink:0;}
+    .lang-select:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+    .lang-select option{color:#1A261B;background:#fff;}
+    .nav-right{display:flex;align-items:center;gap:1.6rem;min-width:0;}
+    .age-lang{margin:0 0 1.3rem;text-align:center;}
+    .age-lang .lang-select{color:#444;background:#fff;border-color:#d0d0d0;}
+    .audio-note{font-size:.78rem;line-height:1.7;color:var(--text-sub);margin:.6rem 0 1rem;}
+    html[lang="ja"] .audio-note{display:none;}
+    html[lang="zh-CN"]{--ui:'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif;}
+    html[lang="zh-TW"]{--ui:'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC',sans-serif;}
+    html[lang="ko"]{--ui:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;}
+    html:is([lang^="zh"],[lang="ko"]) :is(body,button,input,select){font-family:var(--ui);}
+    html:is([lang^="zh"],[lang="ko"]) #age-gate>div{font-family:var(--ui)!important;}
+    html:not([lang="ja"]) p[lang="ja"]:not(.p-name-ja){font-family:'Noto Sans JP',sans-serif;word-break:normal;}
+    html:not([lang="ja"]) .w-card-price{display:flex;flex-wrap:wrap;align-items:baseline;}
+    .pickup-chip{white-space:nowrap;flex-shrink:0;}
+    html[lang="ko"] body{word-break:keep-all;overflow-wrap:anywhere;}
+    @media(max-width:700px){
+      .nav-right{display:contents;}
+      .nav-ul{order:3;width:100%;}
+      .lang-select{font-size:16px;padding:.3rem .4rem;}
+    }
   </style>
+  <script src="/i18n-genres.js"></script>
+  <script src="/i18n.js"></script>
 </head>
 <body>
 <div id="age-gate" style="position:fixed;inset:0;z-index:99999;background:rgba(15,18,22,.97);display:flex;align-items:center;justify-content:center;padding:1.5rem;">
   <div style="max-width:430px;width:100%;background:#fff;border-radius:16px;padding:2.5rem 2rem;text-align:center;font-family:'Noto Sans JP',sans-serif;box-shadow:0 12px 50px rgba(0,0,0,.45);">
     <p style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;letter-spacing:.22em;color:var(--green,#4D7052);margin:0 0 .3rem;">ReiVox</p>
-    <p style="font-size:.72rem;letter-spacing:.18em;color:#999;margin:0 0 1.5rem;">AGE VERIFICATION</p>
-    <p style="font-size:1.02rem;font-weight:500;color:#1a1a1a;line-height:1.7;margin:0 0 .5rem;">当サイトは18歳以上を対象とした<br>表現を含みます。</p>
-    <p style="font-size:.95rem;color:#555;margin:0 0 1.9rem;">あなたは18歳以上ですか？</p>
+    <p style="font-size:.72rem;letter-spacing:.18em;color:#999;margin:0 0 1rem;">AGE VERIFICATION</p>
+    <div class="age-lang"><select class="lang-select"></select></div>
+    <p style="font-size:1.02rem;font-weight:500;color:#1a1a1a;line-height:1.7;margin:0 0 .5rem;" data-i18n-html="age_text">当サイトは18歳以上を対象とした<br>表現を含みます。</p>
+    <p style="font-size:.95rem;color:#555;margin:0 0 1.9rem;" data-i18n="age_q">あなたは18歳以上ですか？</p>
     <div style="display:flex;gap:.8rem;">
-      <button id="age-yes" style="flex:1;padding:.9rem;border:none;border-radius:30px;background:var(--green,#4D7052);color:#fff;font-size:.9rem;font-family:inherit;cursor:pointer;letter-spacing:.06em;">はい（18歳以上）</button>
-      <button id="age-no" style="flex:1;padding:.9rem;border:1.5px solid #d0d0d0;border-radius:30px;background:#fff;color:#666;font-size:.9rem;font-family:inherit;cursor:pointer;letter-spacing:.06em;">いいえ</button>
+      <button id="age-yes" style="flex:1;padding:.9rem;border:none;border-radius:30px;background:var(--green,#4D7052);color:#fff;font-size:.9rem;font-family:inherit;cursor:pointer;letter-spacing:.06em;" data-i18n="age_yes">はい（18歳以上）</button>
+      <button id="age-no" style="flex:1;padding:.9rem;border:1.5px solid #d0d0d0;border-radius:30px;background:#fff;color:#666;font-size:.9rem;font-family:inherit;cursor:pointer;letter-spacing:.06em;" data-i18n="age_no">いいえ</button>
     </div>
-    <p style="font-size:.7rem;color:#aaa;margin:1.3rem 0 0;">「いいえ」を選ぶとYouTubeチャンネルへ移動します</p>
+    <p style="font-size:.7rem;color:#aaa;margin:1.3rem 0 0;" data-i18n="age_note">「いいえ」を選ぶとYouTubeチャンネルへ移動します</p>
   </div>
 </div>
 <script>
+I18N.apply();
 (function(){
   var g=document.getElementById('age-gate');
   try{ if(localStorage.getItem('reivox_age_verified')==='1'){ if(g) g.parentNode.removeChild(g); return; } }catch(e){}
@@ -302,12 +329,15 @@
 <nav>
   <div class="nav-in">
     <span class="nav-logo">ReiVox</span>
+    <div class="nav-right">
     <ul class="nav-ul">
-      <li><a href="#pickup">新着・予告</a></li>
-      <li><a href="#works">乙女向け作品</a></li>
-      <li><a href="/bl.html">BL作品</a></li>
+      <li><a href="#pickup" data-i18n="nav_pickup">新着・予告</a></li>
+      <li><a href="#works" data-i18n="nav_otome">乙女向け作品</a></li>
+      <li><a href="/bl.html" data-i18n="nav_bl">BL作品</a></li>
       <li><a href="#youtube">YouTube</a></li>
     </ul>
+    <select class="lang-select"></select>
+    </div>
   </div>
 </nav>
 
@@ -320,13 +350,12 @@
       </div>
       <div>
         <p class="p-name-en fu fu1">Hashiba Rei</p>
-        <p class="p-name-ja fu fu1">羽 柴 礼</p>
-        <span class="p-badge fu fu2">18禁声優 / Voice Actor</span>
+        <p class="p-name-ja fu fu1" lang="ja">羽 柴 礼</p>
+        <span class="p-badge fu fu2" data-i18n="badge">18禁声優 / Voice Actor</span>
         <p class="p-bio fu fu2">
-          ひょんなことから18禁声優になった人です。<br>
-          主に喘いだりはぁはぁしてるので18歳未満の方は数年後にまたお会いしましょう。<br>
-          <a href="/bl.html" style="color:var(--green);text-decoration:underline;text-underline-offset:3px;">BL作品（羽柴令）はこちら</a> ／
-          <a href="/request.html" style="color:var(--green);text-decoration:underline;text-underline-offset:3px;">出演依頼はこちら</a>
+          <span data-i18n-html="bio_main">ひょんなことから18禁声優になった人です。<br>主に喘いだりはぁはぁしてるので18歳未満の方は数年後にまたお会いしましょう。</span><br>
+          <a href="/bl.html" data-i18n="to_bl" style="color:var(--green);text-decoration:underline;text-underline-offset:3px;">BL作品（羽柴令）はこちら</a> ／
+          <a href="/request.html" data-i18n="to_request" style="color:var(--green);text-decoration:underline;text-underline-offset:3px;">出演依頼はこちら</a>
         </p>
         <div class="p-links fu fu3">
           <a class="p-link" href="https://ci-en.dlsite.com/creator/12504" target="_blank" rel="noopener">
@@ -342,10 +371,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>BOOTH
           </a>
           <a class="p-link" href="https://marshmallow-qa.com/mxpgdaivef5ljmj" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>マシュマロ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="marshmallow">マシュマロ</span>
           </a>
           <a class="p-link" href="https://gi-pt.com/main/wishlist/fan-view/3a2419e5-8ed9-05df-acec-0a4b8886a6d9" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>ギフトを贈る
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span data-i18n="gift">ギフトを贈る</span>
           </a>
           <a class="p-link" href="https://doneru.jp/hashiba_rei" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Doneru
@@ -360,7 +389,7 @@
   <div class="wrap">
     <div class="pickup-head">
       <span class="pickup-chip">★ PICKUP</span>
-      <div><div class="sec-title" style="font-size:1.35rem">予告・新着作品</div></div>
+      <div><div class="sec-title" style="font-size:1.35rem" data-i18n="pickup_h">予告・新着作品</div></div>
     </div>
     <div class="pickup-grid" id="pickup-grid">
       <div class="empty"><div class="dots"><span></span><span></span><span></span></div></div>
@@ -371,46 +400,47 @@
 <section id="works">
   <div class="wrap reveal">
     <div class="sec-title">Works</div>
-    <p class="sec-sub">出演作品一覧</p>
+    <p class="sec-sub" data-i18n="works_sub">出演作品一覧</p>
+    <p class="audio-note" data-i18n="audio_note"></p>
     <p class="works-meta" id="works-meta"></p>
 
     <!-- 検索バー -->
     <div class="search-wrap">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input class="search-input" id="search-input" type="search" placeholder="タイトル・サークル名・ジャンルで検索…" autocomplete="off">
+      <input class="search-input" id="search-input" type="search" data-i18n-ph="search_ph" placeholder="タイトル・サークル名・ジャンルで検索…" autocomplete="off">
       <svg class="search-clear" id="search-clear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       <div class="suggest-list" id="suggest-list"></div>
     </div>
     <div class="filter-row">
-      <button class="fbtn on" data-f="all">すべて</button>
-      <button class="fbtn" data-f="released">販売中</button>
-      <button class="fbtn" data-f="upcoming">予告・近日発売</button>
-      <button class="fbtn" data-f="own">はねしば</button>
-      <button class="fbtn" data-f="other">他サークル出演</button>
+      <button class="fbtn on" data-f="all" data-i18n="all">すべて</button>
+      <button class="fbtn" data-f="released" data-i18n="f_released">販売中</button>
+      <button class="fbtn" data-f="upcoming" data-i18n="f_upcoming">予告・近日発売</button>
+      <button class="fbtn" data-f="own" data-i18n="f_own">はねしば</button>
+      <button class="fbtn" data-f="other" data-i18n="f_other">他サークル出演</button>
     </div>
     <div class="site-row">
-      <button class="sbtn on" data-s="all">すべて</button>
+      <button class="sbtn on" data-s="all" data-i18n="all">すべて</button>
       <button class="sbtn" data-s="dlsite">DLsite</button>
       <button class="sbtn" data-s="lovecul">らぶカル</button>
       <select class="sort-select" id="sort-select">
-        <option value="new">新着順</option>
-        <option value="date_asc">発売日が古い順</option>
-        <option value="price_asc">価格が安い順</option>
-        <option value="price_desc">価格が高い順</option>
-        <option value="off_desc">割引率が高い順</option>
-        <option value="review_desc">レビューが多い順</option>
-        <option value="circle">サークル順</option>
+        <option value="new" data-i18n="s_new">新着順</option>
+        <option value="date_asc" data-i18n="s_date_asc">発売日が古い順</option>
+        <option value="price_asc" data-i18n="s_price_asc">価格が安い順</option>
+        <option value="price_desc" data-i18n="s_price_desc">価格が高い順</option>
+        <option value="off_desc" data-i18n="s_off_desc">割引率が高い順</option>
+        <option value="review_desc" data-i18n="s_review_desc">レビューが多い順</option>
+        <option value="circle" data-i18n="s_circle">サークル順</option>
       </select>
     </div>
     <div class="genre-section" id="genre-section" style="display:none">
-      <p class="genre-label">ジャンル・タグで絞り込む</p>
+      <p class="genre-label" data-i18n="genre_label">ジャンル・タグで絞り込む</p>
       <div class="genre-tags" id="genre-tags"></div>
     </div>
     <div class="works-grid" id="works-grid">
       <div class="empty"><div class="dots"><span></span><span></span><span></span></div></div>
     </div>
     <div class="works-more" id="works-more" style="display:none">
-      <button class="works-more-btn" onclick="loadMoreWorks()">更に表示</button>
+      <button class="works-more-btn" onclick="loadMoreWorks()" data-i18n="more">更に表示</button>
       <p class="works-count" id="works-count"></p>
     </div>
   </div>
@@ -419,22 +449,22 @@
 <section id="youtube">
   <div class="wrap reveal">
     <div class="sec-title">YouTube</div>
-    <p class="sec-sub">最新の動画</p>
+    <p class="sec-sub" data-i18n="yt_sub">最新の動画</p>
     <div class="yt-tabs" id="yt-tabs">
-      <button class="yt-tab on" data-yt="videos">動画</button>
-      <button class="yt-tab" data-yt="utatte">歌ってみた</button>
-      <button class="yt-tab" data-yt="lives">ライブ</button>
-      <button class="yt-tab" data-yt="shorts">ショート</button>
+      <button class="yt-tab on" data-yt="videos" data-i18n="yt_videos">動画</button>
+      <button class="yt-tab" data-yt="utatte" data-i18n="yt_utatte">歌ってみた</button>
+      <button class="yt-tab" data-yt="lives" data-i18n="yt_lives">ライブ</button>
+      <button class="yt-tab" data-yt="shorts" data-i18n="yt_shorts">ショート</button>
     </div>
     <div class="yt-grid" id="yt-grid">
       <div class="empty"><div class="dots"><span></span><span></span><span></span></div></div>
     </div>
     <div id="yt-show-all-wrap"></div>
     <div class="yt-more" style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;align-items:center;">
-      <a class="btn-ol" href="https://www.youtube.com/channel/UCn3tBA3UvmDtB_0LyKEG-hA" target="_blank" rel="noopener">チャンネルをもっと見る</a>
+      <a class="btn-ol" href="https://www.youtube.com/channel/UCn3tBA3UvmDtB_0LyKEG-hA" target="_blank" rel="noopener" data-i18n="yt_more">チャンネルをもっと見る</a>
       <a class="yt-join" href="https://www.youtube.com/channel/UCn3tBA3UvmDtB_0LyKEG-hA/join" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c0 1.4-1.4 2.5-2.8 2.5s-2.8-1.1-2.8-2.5V9.5C9.2 8.1 10.6 7 12 7zm4.2 10.3c0 .1-1.3 1.2-4.2 1.2s-4.2-1.1-4.2-1.2C7.8 15.6 9.7 14.5 12 14.5s4.2 1.1 4.2 2.8z"/></svg>
-        メンバーになる
+        <span data-i18n="yt_join">メンバーになる</span>
       </a>
     </div>
   </div>
@@ -448,10 +478,10 @@
       <a class="ft-link" href="https://x.com/hashiba_rei" target="_blank">X (Twitter)</a>
       <a class="ft-link" href="https://www.youtube.com/channel/UCn3tBA3UvmDtB_0LyKEG-hA" target="_blank">YouTube</a>
       <a class="ft-link" href="https://hashibarei.booth.pm/" target="_blank">BOOTH</a>
-      <a class="ft-link" href="https://marshmallow-qa.com/mxpgdaivef5ljmj" target="_blank">マシュマロ</a>
+      <a class="ft-link" href="https://marshmallow-qa.com/mxpgdaivef5ljmj" target="_blank" data-i18n="marshmallow">マシュマロ</a>
       <a class="ft-link" href="https://doneru.jp/hashiba_rei" target="_blank">Doneru</a>
-      <a class="ft-link" href="/bl.html">BL作品（羽柴令）</a>
-      <a class="ft-link" href="/request.html">ご依頼について</a>
+      <a class="ft-link" href="/bl.html" data-i18n="ft_bl">BL作品（羽柴令）</a>
+      <a class="ft-link" href="/request.html" data-i18n="ft_request">ご依頼について</a>
     </div>
     <p class="ft-copy">© 2025 Hashiba Rei. All rights reserved.</p>
     <p class="ft-credit">Powered by <a href="https://affiliate.dmm.com/api/" target="_blank" rel="noopener">DMM.com Webサービス</a></p>
@@ -459,10 +489,12 @@
 </footer>
 
 <script>
+I18N.apply();
+const T=I18N.t;
 const YT_CH="UCn3tBA3UvmDtB_0LyKEG-hA";
-function stLabel(s){return{announced:'予告',upcoming:'近日発売',preorder:'予約受付中',released:'販売中'}[s]||s;}
+function stLabel(s){return['announced','upcoming','preorder','released'].includes(s)?T('st_'+s):s;}
 function stCls(s){return{announced:'badge-yellow',upcoming:'badge-yellow',preorder:'badge-orange',released:'badge-green'}[s]||'badge-green';}
-function fmtDate(s){if(!s)return'';const d=new Date(s);return`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;}
+function fmtDate(s){if(!s)return'';const d=new Date(s);return I18N.date(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());}
 function isNew(s){return s&&(Date.now()-new Date(s))<864e5*30;}
 function coverHtml(w,ic,pc){
   if(w.cover)return`<img class="${ic}" src="${w.cover}" alt="${w.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="${pc}" style="display:none">🎧</div>`;
@@ -472,7 +504,7 @@ function coverHtml(w,ic,pc){
 function renderPickup(works){
   const list=works.filter(w=>!isEnded(w)&&(['announced','upcoming','preorder'].includes(w.status)||(w.status==='released'&&isNew(w.date))));
   const g=document.getElementById('pickup-grid');
-  if(!list.length){g.innerHTML='<div class="empty">現在ピックアップ作品はありません</div>';return;}
+  if(!list.length){g.innerHTML='<div class="empty">'+T('no_pickup')+'</div>';return;}
   g.innerHTML=list.map(w=>{
     const isNewRelease=w.status==='released'&&isNew(w.date);
     const badgeCls=isNewRelease?'badge-new':stCls(w.status);
@@ -485,12 +517,12 @@ function renderPickup(works){
       ${coverHtml(w,'p-card-img','p-card-ph')}
       <div class="p-card-body">
         <span class="badge ${badgeCls}">${badgeLabel}</span>
-        <p class="p-card-title">${w.title}</p>
-        <p class="p-card-circle">${w.circle}</p>
+        <p class="p-card-title" lang="ja">${w.title}</p>
+        <p class="p-card-circle" lang="ja">${w.circle}</p>
         <p class="p-card-date">${
-          w.status==='announced' && w.release_period ? `発売時期：${w.release_period}` :
-          w.status==='announced' ? '発売日未定' :
-          w.date ? '発売日：'+fmtDate(w.date) : ''
+          w.status==='announced' && w.release_period ? T('rel_period',{d:I18N.period(w.release_period)}) :
+          w.status==='announced' ? T('rel_tba') :
+          w.date ? T(w.status==='released'?'rel_date':'rel_plan',{d:fmtDate(w.date)}) : ''
         }</p>
         ${priceBlock(w)}
         ${storeButtons(w, 'p-card-btn', 'card-btns')}
@@ -522,7 +554,7 @@ function buildGenreTags(){
   const container = document.getElementById('genre-tags');
   if(!top.length){ section.style.display='none'; return; }
   container.innerHTML = top.map(g=>
-    `<span class="genre-tag" data-g="${g}">${g}</span>`
+    `<span class="genre-tag${g===currentGenre?' on':''}" data-g="${g}">${I18N.genre(g)}</span>`
   ).join('');
   section.style.display='block';
 
@@ -575,7 +607,7 @@ function renderWorks(f='all', reset=true){
 
   const g = document.getElementById('works-grid');
   if(!shown.length){
-    g.innerHTML='<div class="empty">該当する作品がありません</div>';
+    g.innerHTML='<div class="empty">'+T('no_works')+'</div>';
     document.getElementById('works-more').style.display='none';
     return;
   }
@@ -586,7 +618,7 @@ function renderWorks(f='all', reset=true){
   const countEl  = document.getElementById('works-count');
   if(remain > 0){
     moreWrap.style.display='block';
-    countEl.textContent = `${shown.length} / ${list.length}件表示中`;
+    countEl.textContent = T('count',{a:shown.length,b:list.length});
   } else {
     moreWrap.style.display='none';
   }
@@ -597,6 +629,16 @@ function loadMoreWorks(){
   renderWorks(currentFilter, false);
 }
 
+let worksUpdatedAt='';
+function renderMeta(){
+  if(!worksUpdatedAt) return;
+  // 日本時間に直す
+  const jst=new Date(new Date(worksUpdatedAt).getTime()+9*60*60*1000);
+  const p=n=>String(n).padStart(2,'0');
+  document.getElementById('works-meta').textContent=T('updated',{d:
+    `${jst.getUTCFullYear()}/${jst.getUTCMonth()+1}/${jst.getUTCDate()} ${p(jst.getUTCHours())}:${p(jst.getUTCMinutes())}`});
+}
+
 async function loadWorks(){
   try{
     const r=await fetch('https://raw.githubusercontent.com/AZ-anything/hashiba-rei-site/main/works.json',{cache:'no-store'});
@@ -604,11 +646,8 @@ async function loadWorks(){
     const d=await r.json();
     allWorks=d.works||[];
     if(d.updated_at){
-      const dt=new Date(d.updated_at);
-      // toLocaleStringでJSTに変換
-      const jst=new Date(dt.getTime()+9*60*60*1000);
-      document.getElementById('works-meta').textContent=
-        `${jst.getUTCFullYear()}/${jst.getUTCMonth()+1}/${jst.getUTCDate()} ${String(jst.getUTCHours()).padStart(2,'0')}:${String(jst.getUTCMinutes()).padStart(2,'0')} JST 更新`;
+      worksUpdatedAt=d.updated_at;
+      renderMeta();
     }
   }catch(e){
     allWorks=[{title:'ヤバ男図鑑',circle:'はねしば',url:'https://www.dlsite.com/girls/circle/profile/=/maker_id/RG64228.html',cover:'',date:'',status:'upcoming',is_own:true}];
@@ -631,14 +670,14 @@ function makeYtCard(item){
   const link=item.link||`https://www.youtube.com/watch?v=${item.id?.videoId||item.id}`;
   const title=item.title||item.snippet?.title||'';
   const membersBadge=item.members_only
-    ?`<span class="yt-members-badge"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>メンバー限定</span>`
+    ?`<span class="yt-members-badge"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>${T('yt_members')}</span>`
     :'';
   return`<a class="yt-card" href="${link}" target="_blank" rel="noopener">
     <div class="yt-thumb-wrap">
       ${thumb?`<img class="yt-thumb" src="${thumb}" alt="${title}" loading="lazy">`:''}
       <div class="yt-overlay"><div class="yt-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="#333"><polygon points="5,3 19,12 5,21"/></svg></div></div>
     </div>
-    <div class="yt-body"><p class="yt-title">${title}</p><p class="yt-date">${ds}</p>${membersBadge}</div>
+    <div class="yt-body"><p class="yt-title" lang="ja">${title}</p><p class="yt-date">${ds}</p>${membersBadge}</div>
   </a>`;
 }
 
@@ -649,7 +688,7 @@ function renderYT(type){
   ytShowAll=false;
   document.querySelectorAll('.yt-tab').forEach(t=>t.classList.remove('on'));
   document.querySelector(`.yt-tab[data-yt="${type}"]`)?.classList.add('on');
-  if(!list.length){g.innerHTML='<div class="empty">動画がありません</div>';updateShowAllBtn();return;}
+  if(!list.length){g.innerHTML='<div class="empty">'+T('yt_none')+'</div>';updateShowAllBtn();return;}
   const show=list.slice(0,YT_INITIAL_SHOW);
   g.innerHTML=show.map(makeYtCard).join('');
   updateShowAllBtn();
@@ -660,7 +699,7 @@ function updateShowAllBtn(){
   const list=ytData[ytCurrentTab]||[];
   if(!ytShowAll&&list.length>YT_INITIAL_SHOW){
     const rest=list.length-YT_INITIAL_SHOW;
-    wrap.innerHTML=`<button class="yt-show-all" onclick="showAllYT()">すべて表示（残り${rest}件）</button>`;
+    wrap.innerHTML=`<button class="yt-show-all" onclick="showAllYT()">${T('yt_all',{n:rest})}</button>`;
   }else{
     wrap.innerHTML='';
   }
@@ -706,7 +745,7 @@ async function loadYT(){
     renderYT('videos');
   }catch(e){
     console.error('YouTube load error:',e);
-    g.innerHTML=`<div class="empty">動画の読み込みに失敗しました。<a href="https://www.youtube.com/channel/${YT_CH}" target="_blank" rel="noopener" style="color:var(--green)">YouTubeチャンネルはこちら</a></div>`;
+    g.innerHTML=`<div class="empty">${T('yt_err')} <a href="https://www.youtube.com/channel/${YT_CH}" target="_blank" rel="noopener" style="color:var(--green)">${T('yt_err_link')}</a></div>`;
   }
 }
 
@@ -726,7 +765,7 @@ function highlightMatch(text, q){
 function siteName(url){
   if(url.includes('lovecul.dmm.co.jp')) return 'らぶカル';
   if(url.includes('dlsite.com')) return 'DLsite';
-  return 'ストア';
+  return T('store');
 }
 
 const DLSITE_AID = 'reivox';
@@ -742,16 +781,16 @@ function affiliate(url){
   const m = url.match(/dlsite\.com\/([^/]+)\/work\/=\/product_id\/((?:RJ|BJ)\d+)\.html/);
   if(m) return `https://dlaf.jp/${m[1]}/dlaf/=/t/s/link/work/aid/${DLSITE_AID}/id/${m[2]}.html`;
   if(url.includes('lovecul.dmm.co.jp')) return `https://al.fanza.co.jp/?lurl=${encodeURIComponent(url)}&af_id=${DMM_AF_ID}&ch=api`;
-  return url;
+  return I18N.storeUrl(url);
 }
 
 function priceBlock(w){
   if(w.price==null) return '';
   if(w.on_sale && w.list_price){
     const off=Math.round((1-w.price/w.list_price)*100);
-    return `<p class="w-card-price"><span class="price-off">${off}%OFF</span><span class="price-now">¥${w.price.toLocaleString()}</span><span class="price-orig">¥${w.list_price.toLocaleString()}</span></p>`;
+    return `<p class="w-card-price"><span class="price-off">${off}%OFF</span><span class="price-now">${I18N.price(w.price)}</span><span class="price-orig">¥${w.list_price.toLocaleString()}</span></p>`;
   }
-  return `<p class="w-card-price"><span class="price-now">¥${w.price.toLocaleString()}</span></p>`;
+  return `<p class="w-card-price"><span class="price-now">${I18N.price(w.price)}</span></p>`;
 }
 
 // 販売終了したストアのURLは check_releases.py が ended_urls に記録する（作品自体は残す）。
@@ -761,8 +800,8 @@ function isEnded(w){ return !!(w.ended_urls && w.ended_urls.length) && liveLinks
 
 function storeButtons(w, btnCls, wrapCls){
   const links = liveLinks(w);
-  if(!links.length) return `<div class="${wrapCls}"><span class="w-card-ended">販売終了</span></div>`;
-  const label = u => links.length > 1 ? siteName(u) : siteName(u) + 'で見る';
+  if(!links.length) return `<div class="${wrapCls}"><span class="w-card-ended">${T('st_ended')}</span></div>`;
+  const label = u => links.length > 1 ? siteName(u) : T('view_on',{s:siteName(u)});
   return `<div class="${wrapCls}">` + links.map(u =>
     `<a class="${btnCls}" href="${affiliate(u)}" target="_blank" rel="noopener">${label(u)}</a>`
   ).join('') + `</div>`;
@@ -781,9 +820,9 @@ function makeWorkCard(w){
     ${ribbon}
     ${imgHtml}
     <div class="w-card-body">
-      <span class="badge ${ended?'badge-gray':stCls(w.status)}" style="margin-bottom:.38rem">${ended?'販売終了':stLabel(w.status)}</span>
-      <p class="w-card-title">${w.title}</p>
-      <p class="w-card-circle">${w.circle}</p>
+      <span class="badge ${ended?'badge-gray':stCls(w.status)}" style="margin-bottom:.38rem">${ended?T('st_ended'):stLabel(w.status)}</span>
+      <p class="w-card-title" lang="ja">${w.title}</p>
+      <p class="w-card-circle" lang="ja">${w.circle}</p>
       ${priceHtml}
       ${storeButtons(w, 'w-card-btn', 'w-card-btns')}
     </div>
@@ -809,23 +848,23 @@ function setupSearch(){
     const hits = allWorks.filter(w=>
       w.title.toLowerCase().includes(qL) ||
       w.circle.toLowerCase().includes(qL) ||
-      (w.genres||[]).some(g=>g.toLowerCase().includes(qL))
+      (w.genres||[]).some(g=>g.toLowerCase().includes(qL)||I18N.genre(g).toLowerCase().includes(qL))
     );
 
     // サジェストドロップダウン（最大8件）
     if(hits.length){
       suggest.innerHTML = hits.slice(0,8).map(w=>`
-        <a class="suggest-item" href="${w.url}" target="_blank" rel="noopener">
+        <a class="suggest-item" href="${I18N.storeUrl(w.url)}" target="_blank" rel="noopener">
           ${w.cover
             ? `<img class="suggest-thumb" src="${w.cover}" alt="" loading="lazy" onerror="this.style.display='none'">`
             : `<div class="suggest-ph">🎧</div>`}
           <div style="min-width:0">
-            <p class="suggest-title">${highlightMatch(w.title, q)}</p>
-            <p class="suggest-circle">${w.circle}</p>
+            <p class="suggest-title" lang="ja">${highlightMatch(w.title, q)}</p>
+            <p class="suggest-circle" lang="ja">${w.circle}</p>
           </div>
         </a>`).join('');
     } else {
-      suggest.innerHTML = '<div class="suggest-empty">該当する作品がありません</div>';
+      suggest.innerHTML = '<div class="suggest-empty">'+T('no_works')+'</div>';
     }
     suggest.style.display = 'block';
 
@@ -834,7 +873,7 @@ function setupSearch(){
     document.getElementById('works-more').style.display = 'none';
     g.innerHTML = hits.length
       ? hits.map(makeWorkCard).join('')
-      : '<div class="empty">該当する作品がありません</div>';
+      : '<div class="empty">'+T('no_works')+'</div>';
   }
 
   input.addEventListener('input', doSearch);
@@ -876,6 +915,24 @@ document.querySelectorAll('.sbtn').forEach(b=>{
 {const ss=document.getElementById('sort-select'); if(ss) ss.addEventListener('change',()=>{sortBySite[currentSite]=ss.value; renderWorks(currentFilter, true);});}
 document.querySelectorAll('.reveal').forEach(el=>{
   new IntersectionObserver(([e])=>{if(e.isIntersecting)e.target.classList.add('in');},{threshold:.08}).observe(el);
+});
+
+/* ─── 言語を切り替えたとき。絞り込み・検索・開いているタブはそのまま ─── */
+document.addEventListener('langchange',()=>{
+  renderMeta();
+  updateTabCounts();
+  if(allWorks.length){
+    renderPickup(allWorks);
+    buildGenreTags();
+    renderWorks(currentFilter,false);
+    const q=document.getElementById('search-input');
+    if(q.value.trim()){ q.dispatchEvent(new Event('input')); document.getElementById('suggest-list').style.display='none'; }
+  }
+  if(Object.values(ytData).some(l=>l.length)){
+    const all=ytShowAll;
+    renderYT(ytCurrentTab);
+    if(all) showAllYT();
+  }
 });
 
 /* ─── 初期化 ─── */
