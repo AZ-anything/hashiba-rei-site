@@ -36,6 +36,7 @@ OneDrive / Box / Dropbox 等の同期フォルダ配下に clone してはいけ
 | `bl.html` | BL作品ページ（HTML/CSS/JS一体） |
 | `works.json` | 乙女向け作品データ（170件、DLsite 169 / らぶカル 1） |
 | `bl_works.json` | BL作品データ |
+| `i18n.js` / `i18n-genres.js` | 5言語の文と切り替え / ジャンル名の訳（index・bl 共通） |
 | `youtube.json` | YouTube動画データ（129件） |
 | `request.html` | リクエストページ |
 | `ogp.png` | OGP画像 |
@@ -231,6 +232,20 @@ DMM Webサービス提供のAPIを利用して作成したサイトにはクレ�
 `Powered by <a href="https://affiliate.dmm.com/api/">DMM.com Webサービス</a>`
 
 `request.html` は API 由来のデータを表示していないため不要。
+
+## 言語の切り替え（2026-12-15追加）
+
+日本語・英語・中国語（簡体・繁体）・韓国語。`index.html` と `bl.html` だけ。`request.html` は日本語のまま（Azと相談して後回し）。
+
+- **画面の文を足す・変えるときは `i18n.js` の `M` に5言語とも書く。** HTML は `data-i18n="キー"`、JS は `T('キー')`。
+  HTML に直接書いた日本語は、読み込み時に `M` の日本語で上書きされる（HTML だけ直しても変わらない）
+- 作品名・サークル名・動画名は訳さない（店で検索できなくなるため）
+- 決まる順: `?lang=en` → 前に選んだ言語 → ブラウザの言語 → 英語。
+  **Googlebot は英語設定なので、検索ロボットには必ず日本語を見せる**（日本語の検索結果を守るため）
+- ジャンル訳は DLsite の公式名。取り方: `https://www.dlsite.com/girls/api/=/product.json?workno=RJ…&locale=en_US`
+  （`zh_CN` / `zh_TW` / `ko_KR`）の `genres`。**新しいジャンルは自動では増えず、日本語のまま出る**
+- DLsite の直リンクは `….html/?locale=en_US` で言語が付く。**アフィリエイト（dlaf.jp）は付けても途中で消え、
+  `.html?locale=` の形だと作品でなくトップへ飛ぶ**（2026-12-15実測）。だから dlaf のリンクには何も付けない
 
 ## サークル判定
 
